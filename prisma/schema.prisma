@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Modelo Usuario
+model Usuario {
+  id        String   @id @default(cuid())
+  nombre    String
+  correo    String   @unique
+  password  String
+  role      String   @default("USER")
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("usuarios")
+}
+
+// Modelo Categoria
+model Categoria {
+  id        String     @id @default(cuid())
+  nombre    String     @unique
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  productos Producto[]
+
+  @@map("categorias")
+}
+
+// Modelo Producto
+model Producto {
+  id           String    @id @default(cuid())
+  nombre       String
+  precio       Float
+  descripcion  String?
+  imagenUrl    String?
+  categoriaId  String
+  categoria    Categoria @relation(fields: [categoriaId], references: [id], onDelete: Cascade)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@map("productos")
+}
