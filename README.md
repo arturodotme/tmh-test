@@ -1,4 +1,4 @@
-![TMH Logo](https://tmhus.com/assets/img/logo1.svg){ width=100 height=100 }
+![TMH Logo](https://tmhus.com/assets/img/logo1.svg)
 
 # TMH Práctica - Sistema de gestión de productos
 
